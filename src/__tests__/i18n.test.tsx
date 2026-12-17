@@ -3,11 +3,21 @@
  * locale detection, fallback behaviour, and pluralization helpers.
  */
 
-import { describe, it, expect, beforeEach } from "vitest";
-import { interpolate, translate, detectLocale, I18nProvider, useT, useTf, useLocale } from "@/lib/i18n";
+import { describe, it, expect, beforeEach, vi } from "vitest";
+import {
+  interpolate,
+  translate,
+  detectLocale,
+  I18nProvider,
+  useT,
+  useTf,
+  useLocale,
+} from "@/lib/i18n";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { type ReactNode } from "react";
+import { act, type ReactNode } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 
 // ── interpolate ────────────────────────────────────────────────────
 
@@ -199,7 +209,13 @@ function Wrapper({ children }: { children: ReactNode }) {
   return <I18nProvider>{children}</I18nProvider>;
 }
 
-function TfConsumer({ translationKey, params }: { translationKey: string; params?: Record<string, string | number> }) {
+function TfConsumer({
+  translationKey,
+  params,
+}: {
+  translationKey: string;
+  params?: Record<string, string | number>;
+}) {
   const tf = useTf();
   return <span data-testid="tf-result">{tf(translationKey, params)}</span>;
 }
@@ -224,7 +240,7 @@ describe("useTf hook", () => {
     render(
       <Wrapper>
         <TfConsumer translationKey="app.title" />
-      </Wrapper>,
+      </Wrapper>
     );
     expect(screen.getByTestId("tf-result").textContent).toBeTruthy();
   });
@@ -240,7 +256,7 @@ describe("useT hook", () => {
     render(
       <Wrapper>
         <TConsumer />
-      </Wrapper>,
+      </Wrapper>
     );
     expect(screen.getByTestId("t-result").textContent).toBeTruthy();
   });
@@ -252,10 +268,37 @@ describe("useLocale hook", () => {
     render(
       <Wrapper>
         <LocaleConsumer />
-      </Wrapper>,
+      </Wrapper>
     );
     expect(screen.getByTestId("locale").textContent).toBe("en");
     await user.click(screen.getByText("Switch to FR"));
     expect(screen.getByTestId("locale").textContent).toBe("fr");
+  });
+
+  it("hydrates English server HTML without a mismatch, then applies the saved locale", async () => {
+    localStorage.setItem("decision-os:locale", "fr");
+    // What the server sends: it has no saved locale, so the page is English.
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(<LocaleConsumer />);
+    document.body.appendChild(container);
+    const onRecoverableError = vi.fn();
+
+    let root: ReturnType<typeof hydrateRoot> | undefined;
+    await act(async () => {
+      root = hydrateRoot(
+        container,
+        <Wrapper>
+          <LocaleConsumer />
+        </Wrapper>,
+        { onRecoverableError }
+      );
+    });
+
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(container.querySelector('[data-testid="locale"]')?.textContent).toBe("fr");
+
+    act(() => root?.unmount());
+    container.remove();
+    localStorage.clear();
   });
 });

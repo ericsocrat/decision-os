@@ -125,10 +125,13 @@ function ScoreChartInner({ optionResults }: ScoreChartProps) {
         </h3>
         <div className="h-[200px] w-full" aria-hidden="true">
           <ResponsiveContainer width="100%" height="100%">
+            {/* Hidden from assistive tech (the sr-only table below has the data), so it
+                must not take keyboard focus either. */}
             <BarChart
               data={stackedData}
               layout="vertical"
               margin={{ top: 5, right: 30, left: 80, bottom: 5 }}
+              accessibilityLayer={false}
             >
               <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
               <XAxis type="number" domain={[0, 10]} fontSize={12} />
