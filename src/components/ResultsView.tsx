@@ -15,7 +15,6 @@ import {
   AlertCircle,
   AlertTriangle,
   X,
-  Crosshair,
   FlaskConical,
 } from "lucide-react";
 import { useState, lazy, Suspense, useMemo } from "react";
@@ -43,8 +42,7 @@ import { PatternInsights } from "./PatternInsights";
 import { HelpTooltip } from "./HelpTooltip";
 import { ProactiveInsights } from "./ProactiveInsights";
 
-const ScoreChart = lazy(() => import("./ScoreChart").then((m) => ({ default: m.ScoreChart })));
-const ParetoChart = lazy(() => import("./ParetoChart").then((m) => ({ default: m.ParetoChart })));
+const ResultsCharts = lazy(() => import("./ResultsCharts"));
 
 interface ResultsViewProps {
   readonly validation: ValidationResult;
@@ -396,48 +394,19 @@ export function ResultsView({
         />
       </section>
 
-      {/* Score Chart Visualization */}
-      <section aria-labelledby="chart-heading" className="print:hidden">
-        <h2
-          id="chart-heading"
-          className="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2 mb-3"
-        >
-          <BarChart3 className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-          Score Visualization
-        </h2>
-        <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
-          <Suspense
-            fallback={
-              <div className="h-50 flex items-center justify-center text-sm text-gray-400 dark:text-gray-500">
-                Loading chart…
-              </div>
-            }
-          >
-            <ScoreChart optionResults={results.optionResults} />
-          </Suspense>
-        </div>
-      </section>
-
-      {/* Trade-Off Explorer (Pareto Frontier) — collapsible */}
-      {decision.criteria.length >= 2 && decision.options.length >= 2 && (
-        <CollapsibleSection
-          sectionId="pareto"
-          title="Trade-Off Explorer"
-          ariaLabel="Trade-Off Explorer"
-          icon={<Crosshair className="h-4 w-4 text-blue-600 dark:text-blue-400" />}
-          headerAccessory={<HelpTooltip topic="pareto" />}
-        >
-          <Suspense
-            fallback={
-              <div className="h-50 flex items-center justify-center text-sm text-gray-400 dark:text-gray-500">
-                Loading chart…
-              </div>
-            }
-          >
-            <ParetoChart decision={decision} results={results} />
-          </Suspense>
-        </CollapsibleSection>
-      )}
+      <Suspense
+        fallback={
+          <div className="h-50 flex items-center justify-center text-sm text-gray-400 dark:text-gray-500">
+            Loading charts…
+          </div>
+        }
+      >
+        <ResultsCharts
+          decision={decision}
+          results={results}
+          optionResults={results.optionResults}
+        />
+      </Suspense>
 
       {/* Top Drivers */}
       <section aria-labelledby="drivers-heading">
