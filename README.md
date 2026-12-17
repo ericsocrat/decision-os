@@ -8,17 +8,17 @@
 
 <br/>
 
-**Elite decision intelligence platform — make better decisions with science, not gut feelings.**
+**A tool for structured decisions: weighted criteria, scores and sensitivity analysis. Runs in the browser, with no accounts and no backend.**
 
 <br/>
 
 [![CI](https://github.com/ericsocrat/decision-os/actions/workflows/ci.yml/badge.svg)](https://github.com/ericsocrat/decision-os/actions/workflows/ci.yml)
-[![Deploy](https://img.shields.io/badge/Vercel-deployed-brightgreen?logo=vercel)](https://decision-os-hazel.vercel.app)
+[![Deploy](https://img.shields.io/badge/Vercel-deployed-brightgreen?logo=vercel)](https://decision-os-app.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue?logo=typescript)](tsconfig.json)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[**Live Demo →**](https://decision-os-hazel.vercel.app) · [Docs](docs/) · [Scoring Model](docs/SCORING_MODEL.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[**Live Demo →**](https://decision-os-app.vercel.app) · [Docs](docs/) · [Scoring Model](docs/SCORING_MODEL.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -26,7 +26,7 @@
 
 ## What is Decision OS?
 
-Decision OS is a **multi-criteria decision analysis (MCDA)** platform that transforms gut-feel choices into structured, data-driven decisions. It implements a deterministic weighted-sum scoring model with sensitivity analysis — backed by decades of decision science research. Everything runs client-side in your browser with zero accounts, zero backend, and zero data collection.
+Decision OS is a **multi-criteria decision analysis (MCDA)** tool. You list the options, weight the criteria and score each option; it ranks the options with a deterministic weighted-sum model and shows how much the result depends on the weights. Everything runs client-side in your browser, with no accounts, no backend and no data collection.
 
 ## Quick Start
 
@@ -39,11 +39,19 @@ Open [http://localhost:3000](http://localhost:3000) — a demo decision is prelo
 
 ## Screenshots
 
-> **To add real screenshots:** Open [https://decision-os-hazel.vercel.app](https://decision-os-hazel.vercel.app), take screenshots of each tab (Builder, Results, Sensitivity), save them as `docs/screenshots/builder.png`, `docs/screenshots/results.png`, `docs/screenshots/sensitivity.png`, and update the paths below.
+From the [live demo](https://decision-os-app.vercel.app), using its example decision, "Best City to Relocate To".
 
-|             Decision Builder             |                 Results                  |               Sensitivity Analysis               |
-| :--------------------------------------: | :--------------------------------------: | :----------------------------------------------: |
-| ![Builder](docs/screenshots/builder.png) | ![Results](docs/screenshots/results.png) | ![Sensitivity](docs/screenshots/sensitivity.png) |
+**Builder:** weight the criteria, then score each option from 0 to 10.
+
+![Weight distribution bar and scores matrix for three cities across five criteria](docs/screenshots/builder.png)
+
+**Results:** options ranked by weighted score, with each criterion's contribution.
+
+![Ranked results: Raleigh 6.60, Austin 6.40, Denver 6.20, with per-criterion breakdowns](docs/screenshots/results.png)
+
+**Sensitivity:** which weight changes would change the winner.
+
+![Sensitivity table: one of ten weight swings of 20% changes the winner from Raleigh to Austin](docs/screenshots/sensitivity.png)
 
 ## Features
 
@@ -70,7 +78,7 @@ Open [http://localhost:3000](http://localhost:3000) — a demo decision is prelo
 | ✅     | **Undo/Redo**                 | 50-entry history with Ctrl+Z/Ctrl+Shift+Z                |
 | ✅     | **Dark Mode**                 | System-aware with FOUC prevention                        |
 | ✅     | **Charts**                    | Recharts-powered bar and breakdown charts                |
-| ✅     | **Cloud Sync**                | Bidirectional Supabase sync with auth                    |
+| ✅     | **Cloud Sync**                | Optional Supabase sync with sign-in (off in the demo)    |
 | ✅     | **Accessible**                | Keyboard navigable, ARIA labels, screen reader support   |
 | ✅     | **1,383 Tests**               | Comprehensive unit + E2E + a11y test suite               |
 
@@ -145,7 +153,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full system design.
 
 ## Deployment
 
-Deployed at **[decision-os-hazel.vercel.app](https://decision-os-hazel.vercel.app)**.
+Deployed at **[decision-os-app.vercel.app](https://decision-os-app.vercel.app)**.
 
 Deploy your own:
 
