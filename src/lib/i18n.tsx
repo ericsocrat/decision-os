@@ -17,7 +17,15 @@
  *   t("quality.completion", { filled: 3, total: 5 })  →  "3/5 scores filled"
  */
 
-import { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useMemo,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import en from "./i18n/en.json";
 import fr from "./i18n/fr.json";
 import es from "./i18n/es.json";
@@ -124,11 +132,20 @@ const I18nContext = createContext<I18nContextValue>({
   tf: (key: string) => key,
 });
 
+const subscribeToNothing = () => () => {};
+
+// The prerendered HTML is English. Hydrating with the visitor's saved or browser
+// locale would make the first client render differ from it, so React renders
+// English first and switches to the detected locale straight after hydration.
+const getServerLocale = (): Locale => "en";
+
 export function I18nProvider({ children }: Readonly<{ children: ReactNode }>) {
-  const [currentLocale, setCurrentLocale] = useState<Locale>(detectLocale);
+  const detectedLocale = useSyncExternalStore(subscribeToNothing, detectLocale, getServerLocale);
+  const [chosenLocale, setChosenLocale] = useState<Locale | null>(null);
+  const currentLocale = chosenLocale ?? detectedLocale;
 
   const setLocale = useCallback((l: Locale) => {
-    setCurrentLocale(l);
+    setChosenLocale(l);
     if (globalThis.window !== undefined) {
       globalThis.localStorage.setItem(STORAGE_KEY, l);
       document.documentElement.lang = l;
