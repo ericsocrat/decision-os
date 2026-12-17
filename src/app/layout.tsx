@@ -26,12 +26,12 @@ export const metadata: Metadata = {
     "decision engine",
     "productivity",
   ],
-  metadataBase: new URL("https://decision-os-hazel.vercel.app"),
+  metadataBase: new URL("https://decision-os-app.vercel.app"),
   openGraph: {
     title: "Decision OS — Structured Decision-Making Tool",
     description:
       "Define options, criteria, and scores. See rankings, breakdowns, and sensitivity analysis.",
-    url: "https://decision-os-hazel.vercel.app",
+    url: "https://decision-os-app.vercel.app",
     siteName: "Decision OS",
     type: "website",
     locale: "en_US",
