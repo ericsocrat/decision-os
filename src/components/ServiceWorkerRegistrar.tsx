@@ -1,6 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+function subscribeToNetworkStatus(onChange: () => void) {
+  window.addEventListener("online", onChange);
+  window.addEventListener("offline", onChange);
+  return () => {
+    window.removeEventListener("online", onChange);
+    window.removeEventListener("offline", onChange);
+  };
+}
+
+const getIsOffline = () => navigator.onLine === false;
+
+// Prerendered HTML always assumes "online". Node >= 21 has a global `navigator`
+// without `onLine`, so reading it during the build baked the offline toast into
+// the static page for every visitor.
+const getServerIsOffline = () => false;
 
 /**
  * Registers the service worker and provides an offline status indicator.
@@ -9,8 +25,10 @@ import { useEffect, useState } from "react";
  * (Next.js dev server doesn't support service workers properly).
  */
 export function ServiceWorkerRegistrar() {
-  const [isOffline, setIsOffline] = useState(() =>
-    typeof navigator !== "undefined" ? !navigator.onLine : false
+  const isOffline = useSyncExternalStore(
+    subscribeToNetworkStatus,
+    getIsOffline,
+    getServerIsOffline
   );
   const [showUpdate, setShowUpdate] = useState(false);
 
@@ -52,20 +70,6 @@ export function ServiceWorkerRegistrar() {
     );
 
     return () => clearInterval(interval);
-  }, []);
-
-  // Online/offline detection
-  useEffect(() => {
-    const goOffline = () => setIsOffline(true);
-    const goOnline = () => setIsOffline(false);
-
-    window.addEventListener("offline", goOffline);
-    window.addEventListener("online", goOnline);
-
-    return () => {
-      window.removeEventListener("offline", goOffline);
-      window.removeEventListener("online", goOnline);
-    };
   }, []);
 
   const handleUpdate = () => {

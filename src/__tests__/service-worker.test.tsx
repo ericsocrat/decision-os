@@ -9,8 +9,18 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { screen, act } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { renderWithProviders } from "./test-utils";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
+
+/** Set navigator.onLine the way the browser does before firing online/offline. */
+function setOnLine(value: boolean | undefined) {
+  Object.defineProperty(navigator, "onLine", {
+    value,
+    writable: true,
+    configurable: true,
+  });
+}
 
 // ─── Mocks ─────────────────────────────────────────────────────────
 
@@ -111,6 +121,7 @@ describe("ServiceWorkerRegistrar", () => {
 
     // Go offline
     act(() => {
+      setOnLine(false);
       window.dispatchEvent(new Event("offline"));
     });
 
@@ -118,10 +129,29 @@ describe("ServiceWorkerRegistrar", () => {
 
     // Come back online
     act(() => {
+      setOnLine(true);
       window.dispatchEvent(new Event("online"));
     });
 
     expect(screen.queryByText(/you are offline/i)).not.toBeInTheDocument();
+  });
+
+  it("shows offline indicator on load when the browser is already offline", () => {
+    setOnLine(false);
+
+    renderWithProviders(<ServiceWorkerRegistrar />);
+
+    expect(screen.getByText(/you are offline/i)).toBeInTheDocument();
+  });
+
+  it("does not put the offline indicator in server-rendered HTML", () => {
+    // Node >= 21 has a global `navigator` without `onLine`, which is what
+    // Next.js sees while prerendering the page.
+    setOnLine(undefined);
+
+    const html = renderToString(<ServiceWorkerRegistrar />);
+
+    expect(html).not.toMatch(/you are offline/i);
   });
 
   it("shows update banner when new SW version is waiting", async () => {

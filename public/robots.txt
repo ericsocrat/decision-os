@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://decision-os-hazel.vercel.app/sitemap.xml
+Sitemap: https://decision-os-app.vercel.app/sitemap.xml
