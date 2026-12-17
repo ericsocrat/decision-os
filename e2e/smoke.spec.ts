@@ -24,6 +24,14 @@ test.describe("Decision OS — Smoke Tests", () => {
     await expect(page.getByRole("combobox", { name: "Select decision" })).toBeVisible();
   });
 
+  test("footer credits Upperslate with a plain nofollow link", async ({ page }) => {
+    const credit = page.getByRole("contentinfo").getByRole("link", { name: "Upperslate" });
+    await expect(credit).toBeVisible();
+    await expect(credit).toHaveAttribute("href", "https://upperslate.com/");
+    await expect(credit).toHaveAttribute("rel", "nofollow");
+    await expect(credit).not.toHaveAttribute("target", /.+/);
+  });
+
   test("tab navigation works", async ({ page }) => {
     // Builder tab should be active by default
     const builderTab = page.locator('button[role="tab"]:has-text("Builder")');

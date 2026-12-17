@@ -604,7 +604,14 @@ function AppContent() {
             >
               GitHub
             </a>{" "}
-            | MIT License
+            | MIT License | Built by{" "}
+            <a
+              href="https://upperslate.com/"
+              className="text-blue-600 underline hover:no-underline dark:text-blue-400"
+              rel="nofollow"
+            >
+              Upperslate
+            </a>
           </span>
           <button
             onClick={onboarding.restart}
