@@ -152,7 +152,7 @@ npx vercel inspect <deployment-url>
 
 ### Production URL
 
-- **Primary**: https://decision-os-hazel.vercel.app
+- **Primary**: https://decision-os-app.vercel.app
 - **Inspect**: https://vercel.com/erics-projects-faa226e7/decision-os
 
 ### Post-Deployment Checklist
