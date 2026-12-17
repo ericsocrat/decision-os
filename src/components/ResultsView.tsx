@@ -341,16 +341,18 @@ export function ResultsView({
               <Link className="h-4 w-4" />
               <span className="hidden sm:inline">Share</span>
             </button>
-            <button
-              onClick={() => setWhatIfOpen(true)}
-              className="inline-flex items-center gap-1 rounded-md border border-purple-300 dark:border-purple-600 px-3 py-1.5 text-sm font-medium text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/30 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-colors"
-              aria-label="Open what-if analysis"
-              data-testid="whatif-open-btn"
-            >
-              <FlaskConical className="h-4 w-4" />
-              <span className="hidden sm:inline">What-If</span>
+            <span className="inline-flex items-center gap-1">
+              <button
+                onClick={() => setWhatIfOpen(true)}
+                className="inline-flex items-center gap-1 rounded-md border border-purple-300 dark:border-purple-600 px-3 py-1.5 text-sm font-medium text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/30 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-colors"
+                aria-label="Open what-if analysis"
+                data-testid="whatif-open-btn"
+              >
+                <FlaskConical className="h-4 w-4" />
+                <span className="hidden sm:inline">What-If</span>
+              </button>
               <HelpTooltip topic="what-if" />
-            </button>
+            </span>
           </div>
         </div>
 
@@ -420,13 +422,10 @@ export function ResultsView({
       {decision.criteria.length >= 2 && decision.options.length >= 2 && (
         <CollapsibleSection
           sectionId="pareto"
-          title={
-            <>
-              Trade-Off Explorer <HelpTooltip topic="pareto" />
-            </>
-          }
+          title="Trade-Off Explorer"
           ariaLabel="Trade-Off Explorer"
           icon={<Crosshair className="h-4 w-4 text-blue-600 dark:text-blue-400" />}
+          headerAccessory={<HelpTooltip topic="pareto" />}
         >
           <Suspense
             fallback={
