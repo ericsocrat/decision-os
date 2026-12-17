@@ -178,7 +178,9 @@ jobs:
 
   accessibility-audit:
     name: Accessibility Audit
-    runs-on: ubuntu-latest
+    # Playwright 1.58 has no browser builds for Ubuntu 26.04 (now ubuntu-latest).
+    # Move back to ubuntu-latest after upgrading Playwright.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     needs: build
     steps:
@@ -212,7 +214,9 @@ jobs:
 
   e2e:
     name: E2E Tests
-    runs-on: ubuntu-latest
+    # Playwright 1.58 has no browser builds for Ubuntu 26.04 (now ubuntu-latest).
+    # Move back to ubuntu-latest after upgrading Playwright.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     needs: [lint, typecheck, test, build]
     steps:
