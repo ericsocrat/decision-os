@@ -77,8 +77,7 @@ export const CollapsibleSection = memo(function CollapsibleSection({
     return saved !== undefined ? saved : defaultExpanded;
   });
 
-  const isExpanded =
-    controlledExpanded !== undefined ? controlledExpanded : internalExpanded;
+  const isExpanded = controlledExpanded !== undefined ? controlledExpanded : internalExpanded;
 
   const toggle = useCallback(() => {
     const next = !isExpanded;
